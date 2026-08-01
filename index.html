@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>دعوة زفاف | احمد ورحمة»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Markazi+Text:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600&family=Cairo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#12231f;
+    --night-deep:#0a1614;
+    --night-soft:#1c322c;
+    --brass:#caa04c;
+    --brass-light:#ecd28c;
+    --blush:#d9a79f;
+    --ivory:#f9f3e6;
+    --ivory-deep:#f0e4c8;
+    --ink:#2b2419;
+    --ink-soft:#6d5f4c;
+    --paper:#fffdf7;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    width:100%;
+    overflow-x:hidden;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Markazi Text',serif;
+    font-size:17px;
+    scroll-behavior:smooth;
+  }
+
+  ::selection{background:var(--brass-light);color:var(--ink);}
+
+  /* ---------- SIGNATURE: MOON DIVIDER ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:190px;
+    margin:20px auto;
+  }
+  .divider::before,.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--brass),transparent);
+  }
+  .divider .glyph{
+    font-size:15px;
+    color:var(--brass);
+    transform:translateY(-1px);
+  }
+  .divider.on-dark::before,.divider.on-dark::after{
+    background:linear-gradient(90deg,transparent,var(--brass-light),transparent);
+  }
+  .divider.on-dark .glyph{color:var(--brass-light);}
+
+  /* ---------- ARCH SHAPE (recurring signature silhouette) ---------- */
+  .arch{
+    border-radius:52px 52px 14px 14px;
+  }
+
+  /* ---------- INTRO SCREEN ---------- */
+  #intro-screen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(ellipse at 50% 20%, #1d332d 0%, #12231f 55%, #0a1614 100%);
+    transition:opacity 1.1s ease, visibility 1.1s ease;
+    overflow:hidden;
+  }
+  #intro-screen.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .stars-field{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:var(--brass-light);
+    border-radius:50%;
+    opacity:.15;
+    animation:twinkle 3.2s infinite ease-in-out;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.1;}
+    50%{opacity:.8;}
+  }
+  .fabric-edge{
+    position:absolute;
+    top:0;bottom:0;
+    width:9%;
+    background:repeating-linear-gradient(115deg,
+      rgba(202,160,76,.10) 0px, rgba(202,160,76,.10) 3px,
+      transparent 3px, transparent 14px);
+    opacity:.6;
+  }
+  .fabric-edge.left{left:0;}
+  .fabric-edge.right{right:0;}
+
+  .intro-center{
+    position:relative;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    padding:0 20px;
+  }
+  .moon-glyph{
+    font-size:32px;
+    color:var(--brass-light);
+    text-shadow:0 0 18px rgba(236,210,140,.65);
+    margin-bottom:6px;
+  }
+  .lantern-string{
+    width:1px;
+    height:26px;
+    background:linear-gradient(var(--brass),transparent);
+  }
+  .lantern-body{
+    position:relative;
+    width:38px;
+    height:52px;
+    background:linear-gradient(160deg,var(--brass-light),var(--brass) 70%);
+    border-radius:12px 12px 18px 18px;
+    box-shadow:0 0 24px rgba(202,160,76,.55), inset 0 0 0 1px rgba(255,255,255,.25);
+    transition:box-shadow .6s ease, transform .6s ease;
+    transform-origin:top center;
+  }
+  .lantern-body::before{
+    content:"";
+    position:absolute;
+    top:-6px;left:50%;
+    transform:translateX(-50%);
+    width:18px;height:6px;
+    border-radius:4px;
+    background:var(--brass);
+  }
+  .lantern-body::after{
+    content:"";
+    position:absolute;
+    top:50%;left:50%;
+    width:10px;height:10px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle, #fff6de, #ecd28c 60%, transparent 75%);
+    filter:blur(.3px);
+  }
+  .intro-center.open .lantern-body{
+    animation:swing 1s ease-in-out;
+    box-shadow:0 0 44px rgba(236,210,140,.95);
+  }
+  @keyframes swing{
+    0%{transform:rotate(0deg);}
+    30%{transform:rotate(10deg);}
+    60%{transform:rotate(-7deg);}
+    100%{transform:rotate(0deg);}
+  }
+  .intro-hint{
+    margin-top:18px;
+    font-family:'Amiri',serif;
+    font-size:23px;
+    color:var(--ivory);
+    letter-spacing:.5px;
+  }
+  .intro-sub{
+    font-family:'Cairo',sans-serif;
+    font-size:12.5px;
+    color:var(--brass-light);
+    letter-spacing:2px;
+    margin-top:2px;
+  }
+  .intro-tap{
+    width:13px;height:13px;
+    border:1.5px solid var(--brass-light);
+    border-radius:50%;
+    margin-top:14px;
+    animation:pulseTap 1.7s infinite ease-in-out;
+  }
+  @keyframes pulseTap{
+    0%,100%{transform:scale(1);opacity:.7;}
+    50%{transform:scale(1.6);opacity:.15;}
+  }
+
+  /* ---------- MAIN SITE ---------- */
+  #main-content{
+    opacity:0;
+    transition:opacity 1.2s ease .3s;
+  }
+  #main-content.show{opacity:1;}
+
+  section{
+    position:relative;
+    padding:72px 22px;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .section-title{
+    font-family:'Amiri',serif;
+    font-size:26px;
+    color:var(--ink);
+    font-weight:700;
+  }
+  .on-dark .section-title{color:var(--ivory);}
+
+  /* HERO */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:
+      linear-gradient(180deg, rgba(10,22,20,.55) 0%, rgba(10,22,20,.72) 55%, var(--night) 100%),
+      url('https://images.unsplash.com/photo-1706741921206-837f9e326ecd?w=1200&q=80&auto=format&fit=crop') center/cover no-repeat;
+    padding:60px 20px;
+    color:var(--ivory);
+  }
+  .hero-kicker{
+    font-family:'Reem Kufi',sans-serif;
+    font-size:13px;
+    letter-spacing:4px;
+    color:var(--brass-light);
+    text-transform:uppercase;
+  }
+  .hero-verse{
+    max-width:320px;
+    margin:18px auto 8px;
+    font-family:'Amiri',serif;
+    font-style:italic;
+    font-size:15.5px;
+    line-height:2;
+    color:#ece2cd;
+  }
+  .hero-names{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:15vw;
+    line-height:1.15;
+    color:var(--brass-light);
+    text-shadow:0 0 26px rgba(236,210,140,.35);
+    margin-top:10px;
+  }
+  @media(min-width:420px){ .hero-names{font-size:58px;} }
+  .hero-and{
+    font-family:'Amiri',serif;
+    font-size:26px;
+    color:var(--brass);
+    margin:2px 0;
+  }
+  .hero-tag{
+    margin-top:16px;
+    font-size:15px;
+    letter-spacing:1px;
+    color:#d9cdb2;
+  }
+  .hero-date-pill{
+    margin-top:26px;
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 22px;
+    border:1px solid var(--brass);
+    border-radius:40px;
+    background:rgba(10,22,20,.45);
+    backdrop-filter:blur(2px);
+    font-size:14.5px;
+    letter-spacing:1px;
+    color:var(--ivory);
+  }
+  .hero-scroll{
+    position:absolute;
+    bottom:22px;left:50%;
+    transform:translateX(-50%);
+    font-size:11px;
+    color:#c9bd9e;
+    letter-spacing:2px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .hero-scroll span{
+    width:1px;height:26px;
+    background:linear-gradient(var(--brass-light),transparent);
+    animation:scrollDown 1.8s infinite;
+  }
+  @keyframes scrollDown{
+    0%{opacity:0;transform:translateY(-6px);}
+    40%{opacity:1;}
+    100%{opacity:0;transform:translateY(10px);}
+  }
+
+  /* VERSE / INVITE TEXT */
+  .verse-section{background:var(--ivory);}
+  .verse-section .quran{
+    max-width:480px;
+    margin:0 auto;
+    font-family:'Amiri',serif;
+    font-size:21px;
+    line-height:2.3;
+    color:var(--ink);
+  }
+  .verse-ref{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:1px;
+  }
+  .invite-text{
+    max-width:420px;
+    margin:22px auto 0;
+    font-size:17.5px;
+    line-height:2;
+    color:var(--ink-soft);
+  }
+  .invite-text strong{color:var(--ink);}
+
+  .couple-strip{
+    display:flex;
+    gap:12px;
+    max-width:520px;
+    margin:34px auto 0;
+    padding:0 6px;
+  }
+  .couple-strip figure{
+    flex:1;
+    overflow:hidden;
+    border:1px solid var(--brass);
+    aspect-ratio:3/4;
+  }
+  .couple-strip img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(.95) contrast(1.02);
+  }
+
+  /* COUNTDOWN — night callback to intro */
+  .countdown-section{
+    background:
+      radial-gradient(1px 1px at 12% 22%, rgba(236,210,140,.5) 0, transparent 45%),
+      radial-gradient(1px 1px at 78% 15%, rgba(236,210,140,.4) 0, transparent 45%),
+      radial-gradient(1px 1px at 40% 68%, rgba(236,210,140,.35) 0, transparent 45%),
+      radial-gradient(1px 1px at 88% 60%, rgba(236,210,140,.4) 0, transparent 45%),
+      radial-gradient(1px 1px at 60% 85%, rgba(236,210,140,.3) 0, transparent 45%),
+      radial-gradient(1px 1px at 25% 90%, rgba(236,210,140,.3) 0, transparent 45%),
+      linear-gradient(180deg,var(--night),var(--night-deep));
+    color:var(--ivory);
+  }
+  .countdown-grid{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .cd-box{
+    background:rgba(236,210,140,.06);
+    border:1px solid rgba(202,160,76,.5);
+    width:74px;
+    padding:16px 0 12px;
+    backdrop-filter:blur(3px);
+  }
+  .cd-num{
+    font-family:'Amiri',serif;
+    font-size:32px;
+    font-weight:700;
+    color:var(--brass-light);
+    line-height:1;
+  }
+  .cd-label{
+    margin-top:8px;
+    font-size:11.5px;
+    letter-spacing:1px;
+    color:#d9cdb2;
+    font-family:'Cairo',sans-serif;
+  }
+  .countdown-note{
+    margin-top:24px;
+    font-size:14.5px;
+    letter-spacing:.5px;
+    color:#d9cdb2;
+  }
+
+  /* DETAILS */
+  .details-section{background:var(--ivory);}
+  .details-grid{
+    max-width:480px;
+    margin:28px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .detail-card{
+    background:var(--paper);
+    border:1px solid var(--brass);
+    padding:22px 18px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-align:right;
+  }
+  .detail-icon{
+    width:46px;height:46px;
+    flex:0 0 46px;
+    border-radius:50%;
+    background:linear-gradient(160deg,var(--brass-light),var(--brass));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    color:#fff;
+  }
+  .detail-title{
+    font-family:'Amiri',serif;
+    font-size:18px;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .detail-text{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  .map-frame{
+    margin-top:22px;
+    overflow:hidden;
+    border:1px solid var(--brass);
+    max-width:480px;
+    margin-inline:auto;
+  }
+  .map-frame iframe{
+    width:100%;
+    height:230px;
+    border:0;
+    display:block;
+  }
+  .map-btn{
+    display:inline-block;
+    margin-top:16px;
+    padding:12px 30px;
+    border-radius:40px;
+    background:var(--night);
+    color:var(--ivory);
+    text-decoration:none;
+    font-size:13.5px;
+    letter-spacing:1px;
+    font-family:'Cairo',sans-serif;
+  }
+
+  /* GALLERY */
+  .gallery-section{background:var(--ivory-deep);}
+  .gallery-grid{
+    max-width:520px;
+    margin:28px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .gallery-grid figure{
+    overflow:hidden;
+    border:1px solid var(--brass);
+  }
+  .gallery-grid figure:nth-child(1){grid-column:1/3;aspect-ratio:16/10;}
+  .gallery-grid figure:nth-child(2),
+  .gallery-grid figure:nth-child(3){aspect-ratio:1/1;}
+  .gallery-grid img{
+    width:100%;height:100%;object-fit:cover;
+  }
+
+  /* CLOSING — bookend with intro */
+  .closing-section{
+    background:linear-gradient(180deg,var(--night-deep),var(--night));
+    padding-bottom:90px;
+    color:var(--ivory);
+  }
+  .closing-verse{
+    max-width:380px;
+    margin:0 auto;
+    font-family:'Amiri',serif;
+    font-size:22px;
+    line-height:2.1;
+    color:var(--ivory);
+  }
+  .closing-names{
+    margin-top:20px;
+    font-family:'Amiri',serif;
+    font-size:26px;
+    color:var(--brass-light);
+    text-shadow:0 0 18px rgba(236,210,140,.35);
+  }
+  .closing-section .invite-text{color:#d9cdb2;}
+
+  footer{
+    text-align:center;
+    padding:22px;
+    font-size:11.5px;
+    letter-spacing:1px;
+    color:#d9cdb2;
+    background:var(--night-deep);
+    font-family:'Cairo',sans-serif;
+  }
+
+  @media(min-width:700px){
+    .hero-names{font-size:52px;}
+    .details-grid{max-width:600px;}
+    .gallery-grid{max-width:640px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= INTRO: MOON & LANTERN ================= -->
+  <div id="intro-screen">
+    <div class="fabric-edge left"></div>
+    <div class="fabric-edge right"></div>
+    <div class="stars-field" id="starsField"></div>
+
+    <div class="intro-center" id="introCenter">
+      <div class="moon-glyph">&#9790;</div>
+      <div class="lantern-string"></div>
+      <div class="lantern-body"></div>
+      <div class="intro-hint">افتحوا دعوة الفرح</div>
+      <div class="intro-sub">المسوا الفانوس لتبدأ الحكاية</div>
+      <div class="intro-tap"></div>
+    </div>
+  </div>
+
+  <!-- Background music: loops continuously once the invitation opens -->
+  <audio id="bgSound" src="zaffa-sound.mp3" loop preload="auto"></audio>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <div id="main-content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">بسم الله الرحمن الرحيم</div>
+      <p class="hero-verse">
+        «ومِن آياتِه أن خلَقَ لكم مِن أنفسِكم أزواجًا لتَسكُنوا إليها،<br>
+        وجعَلَ بينَكم مَودّةً ورحمة»
+      </p>
+      <div class="divider on-dark"><span class="glyph">&#9790;</span></div>
+      <div class="hero-names">احمد</div>
+      <div class="hero-and">&</div>
+      <div class="hero-names">رحمه</div>
+      <div class="hero-tag">يتشرفان بدعوتكم لحضور ليلة زفافهما</div>
+      <div class="hero-date-pill">
+        <span>1 أكتوبر</span> • <span>ليلة الزفاف</span>
+      </div>
+      <div class="hero-scroll">مرحبًا بكم<span></span></div>
+    </section>
+
+    <!-- VERSE / INVITE TEXT -->
+    <section class="verse-section">
+      <div class="section-title">بقلوبٍ مفعمةٍ بالفرح</div>
+      <div class="divider"><span class="glyph">&#9790;</span></div>
+      <p class="invite-text">
+        حكايةُ حبٍّ اكتملت فصولها، وليلةٌ ينتظرها القلب لتُزَفّ فيها أجمل
+        البدايات. نتشرف بدعوتكم لمشاركتنا فرحتنا، ونكون سعداء بحضوركم
+        لنحتفل معًا بزفاف <strong>عبدالرحمن وأمنية</strong>
+        وبداية رحلةٍ جديدةٍ مباركة، إن شاء الله.
+      </p>
+
+      <div class="couple-strip">
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1611261162683-21e900a6d1bf?w=500&q=80&auto=format&fit=crop" alt="زهور العروس"></figure>
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1593470309378-bf460a1c7f10?w=500&q=80&auto=format&fit=crop" alt="ورد جوري"></figure>
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1664530140722-7e3bdbf2b870?w=500&q=80&auto=format&fit=crop" alt="باقة زهور"></figure>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+      <div class="section-title">العد التنازلي لليلة فرحنا</div>
+      <div class="divider on-dark"><span class="glyph">&#9790;</span></div>
+      <div class="countdown-grid" id="countdown">
+        <div class="cd-box arch"><div class="cd-num" id="cd-days">00</div><div class="cd-label">يوم</div></div>
+        <div class="cd-box arch"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">ساعة</div></div>
+        <div class="cd-box arch"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">دقيقة</div></div>
+        <div class="cd-box arch"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">ثانية</div></div>
+      </div>
+      <div class="countdown-note">الخميس، الأول من أكتوبر 2026 — بانتظاركم لنبدأ الفرحة معًا</div>
+    </section>
+
+    <!-- DETAILS -->
+    <section class="details-section">
+      <div class="section-title">تفاصيل الحفل</div>
+      <div class="divider"><span class="glyph">&#9790;</span></div>
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon">&#128197;</div>
+          <div>
+            <div class="detail-title">التاريخ</div>
+            <div class="detail-text">الخميس، الأول من أكتوبر 2026</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">&#9200;</div>
+          <div>
+            <div class="detail-title">الموعد</div>
+            <div class="detail-text">تبدأ ليلة الزفاف مساءً، الساعة 7 إن شاء الله</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">&#128205;</div>
+          <div>
+            <div class="detail-title">المكان</div>
+            <div class="detail-text">يسعدنا حضوركم في الموقع المحدد أدناه على الخريطة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          src="https://maps.google.com/maps?q=29.954622,31.154852&z=15&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps?q=29.954622,31.154852" target="_blank" rel="noopener">
+        فتح الموقع على خرائط جوجل
+      </a>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+      <div class="section-title">لمساتٌ من ليلة الفرح</div>
+      <div class="divider"><span class="glyph">&#9790;</span></div>
+      <div class="gallery-grid">
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1684243920725-956d93ff391a?w=900&q=80&auto=format&fit=crop" alt="زهور الحفل"></figure>
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1706741921206-837f9e326ecd?w=600&q=80&auto=format&fit=crop" alt="فوانيس الليل"></figure>
+        <figure class="arch"><img src="https://images.unsplash.com/photo-1611261162683-21e900a6d1bf?w=600&q=80&auto=format&fit=crop" alt="باقة العروس"></figure>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing-section">
+      <p class="closing-verse">
+        «ربَّنا هَب لنا مِن أزواجِنا وذُريّاتِنا قُرّةَ أعيُنٍ،<br>
+        واجعَلنا للمُتّقين إمامًا»
+      </p>
+      <div class="divider on-dark"><span class="glyph">&#9790;</span></div>
+      <div class="closing-names">عبدالرحمن &amp; أمنية</div>
+      <p class="invite-text" style="margin-top:14px;">
+        حضوركم يُتوّج ليلة فرحنا، وننتظر أن نراكم معنا في هذه الليلة المباركة
+      </p>
+    </section>
+
+    <footer>بمحبة، بانتظار شرف حضوركم &mdash; 1 أكتوبر 2026</footer>
+
+  </div>
+
+<script>
+  // Generate a soft starfield for the intro screen
+  const starsField = document.getElementById('starsField');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.top = Math.random()*100 + '%';
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDelay = (Math.random()*3).toFixed(2) + 's';
+    const size = (Math.random()*2 + 1).toFixed(1);
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    starsField.appendChild(s);
+  }
+
+  // Intro open interaction
+  const introScreen = document.getElementById('intro-screen');
+  const introCenter = document.getElementById('introCenter');
+  const mainContent = document.getElementById('main-content');
+  const bgSound = document.getElementById('bgSound');
+
+  introCenter.addEventListener('click', () => {
+    if(introCenter.classList.contains('open')) return;
+    introCenter.classList.add('open');
+
+    // start the music right on the tap (counts as a user gesture, so autoplay is allowed)
+    bgSound.volume = 0.85;
+    bgSound.play().catch(() => {});
+
+    setTimeout(() => {
+      introScreen.classList.add('hidden');
+      mainContent.classList.add('show');
+      document.body.style.overflow = 'auto';
+
+      setTimeout(() => {
+        window.scrollBy({ top: window.innerHeight * 0.35, behavior: 'smooth' });
+      }, 3000);
+
+    }, 950);
+  });
+
+  document.body.style.overflow = 'hidden';
+
+  // Countdown to 1 October 2026
+  const targetDate = new Date('2026-10-01T00:00:00+03:00').getTime();
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    let diff = targetDate - now;
+    if(diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
